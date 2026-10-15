@@ -1,0 +1,5 @@
+# Dependencies
+node_modules/
+
+# Stale local backups (pre-fix copies of lib/index.js)
+*.bak-*
