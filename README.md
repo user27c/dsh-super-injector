@@ -1,5 +1,20 @@
 # dsh-super-injector — 超级模组注入器
 
+> **上游来源与本地维护说明**：本仓库基于 [`yjh051108/dsh-super-injector`](https://github.com/yjh051108/dsh-super-injector)（BSD-3-Clause）维护并独立同步，包含以下本地兼容性修复：
+> - **`lib/client.js`**：适配 DSH `0.2.1+` 槽位契约（将组件作为 `slots.register(options, component)` 第二参数传入并封装为 React 组件），修复「插件」设置页因 React error #130 空白的问题，同时补充清理函数避免卸载残留。
+> - **`lib/index.js`**：client 产物路径改为优先按插件自身 `exports["./client"]` / `dsh.client.*` 声明解析，并在重载路径的 registry 未登记时兜底校验磁盘产物，避免纯 JS 插件被误判为「未构建」而阻断热重载。
+
+## 界面预览
+
+![插件管理界面](docs/screenshots/settings.png)
+
+## 核心功能
+
+- **运行时热注入与卸载**：通过链接 + `ctx.loader.create` 将任意本地 DSH 插件注入运行中的 Web 环境，不改 `package.json` / `cordis.patch.yml`、免重启生效（Host 工具 + Client UI）。
+- **自动监听热重载**：开发阶段改动构建产物后自动重载，支持开发侧挂区一键转正。
+- **插件管理设置页**：在「设置 → 插件」中查看注入/重载/卸载统计与运行列表，支持输入路径直接注入、发起「内化（AI 造插件）」或一键卸载。
+- **清单持久化与路由自愈**：注入清单保存在 `~/.dsh/super-injector/registry.json`，重启后自动恢复。
+
 > ## 🎉 v0.3.0 重大声明（2026-08-14）
 >
 > **从经验补丁到源码契约——注入器完成规范重构。**
@@ -249,5 +264,6 @@ minimal 99/96 vs standard 91 vs 两阶段 98/99、触发机制微探针、轨迹
 
 ---
 
-**仓库**：https://github.com/yjh051108/dsh-super-injector
-**Release**：https://github.com/yjh051108/dsh-super-injector/releases
+**本仓库**：https://github.com/user27c/dsh-super-injector
+**上游仓库**：https://github.com/yjh051108/dsh-super-injector
+**上游 Release**：https://github.com/yjh051108/dsh-super-injector/releases
